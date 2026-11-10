@@ -74,6 +74,8 @@ public class GetDocumentViewModel
 	public bool IsConverted { get; set; }
     public string? ConvertedFromType { get; set; }
 	public string? ConvertedToType { get; set; }
+
+	public Fhir.FhirDocumentViewModel? FhirDocument { get; set; }
 }
 
 public class GetDocumentReferenceViewModel

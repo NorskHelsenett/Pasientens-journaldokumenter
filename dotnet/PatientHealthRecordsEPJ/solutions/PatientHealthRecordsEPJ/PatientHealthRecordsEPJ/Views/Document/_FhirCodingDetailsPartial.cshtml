@@ -1,0 +1,25 @@
+@model PatientHealthRecordsEPJ.Models.Fhir.CodedValueViewModel
+
+<span class="fhir-with-more">
+	<span class="fhir-code">@(Model.Label.Length > 0 ? Model.Label : "—")</span>
+	<details class="fhir-coding-details">
+		<summary title="Mer informasjon">i</summary>
+		<div class="fhir-details-grid">
+			@if (Model.Code != null)
+			{
+				<span class="fhir-details-key">Kode</span>
+				<span class="fhir-details-val fhir-mono">@Model.Code</span>
+			}
+			@if (Model.System != null)
+			{
+				<span class="fhir-details-key">System</span>
+				<span class="fhir-details-val fhir-mono">@Model.System</span>
+			}
+			@if (Model.Display != null)
+			{
+				<span class="fhir-details-key">Visning</span>
+				<span class="fhir-details-val">@Model.Display</span>
+			}
+		</div>
+	</details>
+</span>

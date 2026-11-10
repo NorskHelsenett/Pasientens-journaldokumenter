@@ -1,0 +1,50 @@
+@model PatientHealthRecordsEPJ.Models.Fhir.FhirDocumentViewModel
+
+<div class="fhir-banner">
+	⚠
+	@if (Model.IsTestData)
+	{
+		<text><b>Syntetiske testdata.</b> Merket <code>HTEST</code> (HL7 v3-ActReason).</text>
+	}
+	else
+	{
+		<text><b>Generert fra mottatt JSON.</b> Dette er en visning for gjennomgang, ikke klinisk rådgivning.</text>
+	}
+</div>
+
+<h2>@Model.Title</h2>
+@if (Model.SubTitle != null)
+{
+	<div class="fhir-sub" style="margin-bottom:18px">@Model.SubTitle</div>
+}
+
+@if (Model.IdentityFields.Count > 0)
+{
+	<div class="fhir-id-band">
+		@foreach (var field in Model.IdentityFields)
+		{
+			<div class="fhir-field">
+				<div class="fhir-label">@field.Label</div>
+				<div class="fhir-value">@field.Value</div>
+			</div>
+		}
+	</div>
+}
+
+@if (Model.Sections.Count == 0)
+{
+	<div class="fhir-empty">Fant ingen seksjoner eller grupperbare ressurser.</div>
+}
+
+@foreach (var section in Model.Sections)
+{
+	<partial name="_FhirSectionPartial" model="section" />
+}
+
+<div class="fhir-meta-foot">
+	<span>@Model.FooterId · @Model.ResourceCount @(Model.ResourceCount == 1 ? "ressurs" : "ressurser")</span>
+	@if (Model.Profiles != null)
+	{
+		<span>@Model.Profiles</span>
+	}
+</div>

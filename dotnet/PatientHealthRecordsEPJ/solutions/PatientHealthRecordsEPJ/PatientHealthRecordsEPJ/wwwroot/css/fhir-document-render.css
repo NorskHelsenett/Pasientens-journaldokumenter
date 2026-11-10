@@ -2,6 +2,7 @@
 	--fhir-paper:#f7f5f0; --fhir-ink:#20231f; --fhir-muted:#5b6058; --fhir-line:#dcd7cb;
 	--fhir-accent:#2f6f62; --fhir-accent-soft:#e3eee9; --fhir-critical:#a23b2e; --fhir-critical-soft:#f7e4e0;
 	--fhir-band:#eef1ea;
+	--fhir-info:#2b5d8a; --fhir-info-soft:#e3ecf5; --fhir-warn:#8a5a00; --fhir-warn-soft:#faefd6;
 	background: var(--fhir-paper);
 	color: var(--fhir-ink);
 	font-family: -apple-system, BlinkMacSystemFont, sans-serif;
@@ -26,10 +27,22 @@
 .fhir-doc tr:last-child td { border-bottom:none; }
 .fhir-doc .fhir-code { font-family: "SF Mono", Consolas, monospace; font-size:0.78rem; color:var(--fhir-muted); white-space:nowrap; }
 .fhir-doc .fhir-pill { display:inline-block; padding:2px 9px; border-radius:999px; font-size:0.72rem; font-weight:600; white-space:nowrap; }
-.fhir-doc .fhir-pill.high { background:var(--fhir-critical-soft); color:var(--fhir-critical); }
-.fhir-doc .fhir-pill.moderate { background:var(--fhir-accent-soft); color:var(--fhir-accent); }
+.fhir-doc .fhir-pill.success { background:var(--fhir-accent-soft); color:var(--fhir-accent); }
+.fhir-doc .fhir-pill.info { background:var(--fhir-info-soft); color:var(--fhir-info); }
+.fhir-doc .fhir-pill.warn { background:var(--fhir-warn-soft); color:var(--fhir-warn); }
+.fhir-doc .fhir-pill.error { background:var(--fhir-critical-soft); color:var(--fhir-critical); }
 .fhir-doc .fhir-pill.neutral { background:var(--fhir-band); color:var(--fhir-muted); border:1px solid var(--fhir-line); }
 .fhir-doc .fhir-note-row { color:var(--fhir-muted); font-size:0.82rem; font-style:italic; margin-top:2px; }
 .fhir-doc .fhir-unresolved { color:var(--fhir-muted); font-style:italic; }
 .fhir-doc .fhir-empty { border:1px solid var(--fhir-line); border-radius:10px; padding:20px; text-align:center; color:var(--fhir-muted); margin-top:16px; }
+.fhir-doc .fhir-with-more { display:inline-flex; align-items:center; gap:.35rem; flex-wrap:wrap; }
+.fhir-doc details.fhir-coding-details { display:inline-block; }
+.fhir-doc details.fhir-coding-details > summary { display:inline-block; cursor:pointer; list-style:none; width:1rem; height:1rem; line-height:.9rem; text-align:center; border:1px solid var(--fhir-accent); border-radius:50%; background:#fff; color:var(--fhir-accent); font-size:.62rem; font-weight:700; }
+.fhir-doc details.fhir-coding-details > summary::-webkit-details-marker { display:none; }
+.fhir-doc details.fhir-coding-details > summary:hover { background:var(--fhir-accent-soft); }
+.fhir-doc details.fhir-coding-details[open] { display:block; width:100%; }
+.fhir-doc .fhir-details-grid { margin-top:.3rem; padding:.4rem .55rem; background:var(--fhir-band); border:1px solid var(--fhir-line); border-radius:6px; display:grid; grid-template-columns:auto 1fr; gap:.15rem .6rem; font-size:.75rem; }
+.fhir-doc .fhir-details-key { color:var(--fhir-muted); font-weight:700; text-transform:uppercase; font-size:.62rem; letter-spacing:.03em; padding-top:.1rem; }
+.fhir-doc .fhir-details-val { word-break:break-all; }
+.fhir-doc .fhir-mono { font-family: "SF Mono", Consolas, monospace; }
 .fhir-doc .fhir-meta-foot { margin-top:28px; padding-top:12px; border-top:1px solid var(--fhir-line); color:var(--fhir-muted); font-size:0.78rem; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }

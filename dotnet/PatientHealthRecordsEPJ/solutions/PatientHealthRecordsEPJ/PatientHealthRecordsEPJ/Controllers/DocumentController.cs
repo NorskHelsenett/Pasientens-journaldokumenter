@@ -1,10 +1,13 @@
+using Hl7.Fhir.Serialization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Options;
 using PatientHealthRecordsEPJ.ImageConversion;
+using PatientHealthRecordsEPJ.Mapper.Fhir;
 using PatientHealthRecordsEPJ.Mapper.Xml;
 using PatientHealthRecordsEPJ.Models;
+using PatientHealthRecordsEPJ.Models.Fhir;
 using PatientHealthRecordsEPJ.Services;
 using System.Diagnostics;
 using System.Text;
@@ -389,6 +392,7 @@ public class DocumentController : BaseController
 							model.Html = JsonSerializer.Serialize(jsonDoc, new JsonSerializerOptions { WriteIndented = true });
 						}
 
+						model.FhirDocument = TryBuildFhirDocument(jsonText);
 						model.ContentType = apiResult.ContentType;
 						model.IsSuccess = true;
 						break;
@@ -524,6 +528,33 @@ public class DocumentController : BaseController
 		};
 	}
 
+	// Rendering is best-effort: if the FHIR can't be parsed or mapped, the raw JSON view still works.
+	private FhirDocumentViewModel? TryBuildFhirDocument(string json)
+	{
+		try
+		{
+			Hl7.Fhir.Model.Resource? resource;
+			try
+			{
+				var options = new JsonSerializerOptions().ForFhir(Hl7.Fhir.Model.ModelInfo.ModelInspector);
+				resource = JsonSerializer.Deserialize<Hl7.Fhir.Model.Resource>(json, options);
+			}
+			catch (DeserializationFailedException e)
+			{
+				resource = e.PartialResult as Hl7.Fhir.Model.Resource;
+			}
+
+			// A partial result can be a placeholder resource when the JSON isn't FHIR at all (e.g. no resourceType).
+			return resource != null && Hl7.Fhir.Model.ModelInfo.IsKnownResource(resource.TypeName)
+				? FhirDocumentMapper.Build(resource)
+				: null;
+		}
+		catch (Exception e)
+		{
+			_logger.LogWarning(e, "Could not render FHIR document as HTML");
+			return null;
+		}
+	}
 
 	private static string GetExtension(string contentType)
 	{
