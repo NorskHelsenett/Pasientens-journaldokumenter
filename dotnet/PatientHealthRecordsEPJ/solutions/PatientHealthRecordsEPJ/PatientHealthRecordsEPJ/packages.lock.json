@@ -576,6 +576,7 @@
         "dependencies": {
           "Hl7.Fhir.R4B": "[6.8.0, )",
           "Hl7.Fhir.Serialization": "[4.3.0, )",
+          "Microsoft.Extensions.Logging.Abstractions": "[11.0.0, )",
           "Microsoft.IdentityModel.Tokens.Saml": "[8.23.0, )",
           "System.ServiceModel.Http": "[10.1.0, )",
           "System.ServiceModel.Primitives": "[10.1.0, )"
