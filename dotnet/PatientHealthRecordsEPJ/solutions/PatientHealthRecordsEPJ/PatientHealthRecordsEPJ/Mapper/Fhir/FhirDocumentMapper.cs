@@ -43,6 +43,7 @@ public static class FhirDocumentMapper
 			{
 				Title = N(section.Title) ?? Text(section.Code) ?? "Seksjon",
 				EmptyReason = Text(section.EmptyReason),
+				NarrativeHtml = section.Entry.Count == 0 ? FhirNarrativeSanitizer.Sanitize(section.Text?.Div) : null,
 				Rows = section.Entry.Select(reference => index.Resolve(reference) is { } resource
 					? FhirSectionRowMapper.Map(resource, index)
 					: FhirSectionRowMapper.Unresolved(reference)).ToList(),

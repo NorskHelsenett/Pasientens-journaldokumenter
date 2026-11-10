@@ -32,6 +32,10 @@
 .fhir-doc .fhir-pill.warn { background:var(--fhir-warn-soft); color:var(--fhir-warn); }
 .fhir-doc .fhir-pill.error { background:var(--fhir-critical-soft); color:var(--fhir-critical); }
 .fhir-doc .fhir-pill.neutral { background:var(--fhir-band); color:var(--fhir-muted); border:1px solid var(--fhir-line); }
+.fhir-doc .fhir-narrative { font-size:0.92rem; line-height:1.5; }
+.fhir-doc .fhir-narrative p { margin:0 0 .6rem; }
+.fhir-doc .fhir-narrative > :last-child { margin-bottom:0; }
+.fhir-doc .fhir-narrative ul, .fhir-doc .fhir-narrative ol { margin:0 0 .6rem; padding-left:1.4rem; }
 .fhir-doc .fhir-note-row { color:var(--fhir-muted); font-size:0.82rem; font-style:italic; margin-top:2px; }
 .fhir-doc .fhir-unresolved { color:var(--fhir-muted); font-style:italic; }
 .fhir-doc .fhir-empty { border:1px solid var(--fhir-line); border-radius:10px; padding:20px; text-align:center; color:var(--fhir-muted); margin-top:16px; }

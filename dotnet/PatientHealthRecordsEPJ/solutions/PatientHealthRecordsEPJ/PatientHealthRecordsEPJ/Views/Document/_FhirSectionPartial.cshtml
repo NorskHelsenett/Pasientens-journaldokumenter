@@ -3,7 +3,10 @@
 <section class="fhir-section">
 	<div class="fhir-section-head">
 		<h2>@Model.Title</h2>
-		<span class="fhir-count">@Model.Rows.Count @(Model.Rows.Count == 1 ? "oppføring" : "oppføringer")</span>
+		@if (Model.NarrativeHtml == null)
+		{
+			<span class="fhir-count">@Model.Rows.Count @(Model.Rows.Count == 1 ? "oppføring" : "oppføringer")</span>
+		}
 	</div>
 
 	@if (Model.Note != null)
@@ -11,7 +14,12 @@
 		<p class="fhir-sub" style="margin:0 0 8px">@Model.Note</p>
 	}
 
-	@if (Model.Rows.Count == 0)
+	@if (Model.NarrativeHtml != null)
+	{
+		@* Sanitized by FhirNarrativeSanitizer before it reaches the view model. *@
+		<div class="fhir-narrative">@Html.Raw(Model.NarrativeHtml)</div>
+	}
+	else if (Model.Rows.Count == 0)
 	{
 		<p class="fhir-unresolved">Ingen oppføringer@(Model.EmptyReason != null ? ": " + Model.EmptyReason : ".")</p>
 	}

@@ -23,6 +23,10 @@ public class FhirSectionViewModel
 	public string Title { get; set; } = "";
 	public string? Note { get; set; }
 	public string? EmptyReason { get; set; }
+
+	// Sanitized XHTML, only set for sections without entries.
+	public string? NarrativeHtml { get; set; }
+
 	public List<FhirSectionRowViewModel> Rows { get; set; } = [];
 }
 
