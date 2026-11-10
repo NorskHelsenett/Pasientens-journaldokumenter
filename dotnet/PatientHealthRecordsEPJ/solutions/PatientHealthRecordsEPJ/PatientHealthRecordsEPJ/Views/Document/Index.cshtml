@@ -149,6 +149,7 @@
 						@if (Model.FhirDocument != null)
 						{
 							<button type="button" id="tryRenderFhirBtn" class="btn btn-primary">HTML-visning av HL7 FHIR-json</button>
+							<button type="button" id="fhirSideBySideBtn" class="btn btn-outline-primary" aria-pressed="false" hidden>Side om side</button>
 						}
 					</div>
 
@@ -195,14 +196,20 @@
 								? Html.Raw($"<pre>{System.Net.WebUtility.HtmlEncode(Model.Html)}</pre>")
 								: Html.Raw(Model.Html);
 
-						<div style="display:flex; gap:16px; align-items:flex-start;">
-							<iframe id="contentIframe" style="flex:1 1 55%; width:auto; min-width:0;">
-							</iframe>
+						<div id="fhirStack" class="fhir-stack">
+							<div class="fhir-stack-panel fhir-stack-source">
+								<iframe id="contentIframe">
+								</iframe>
+								<button type="button" class="fhir-stack-shield" aria-label="Vis FHIR-kilden"></button>
+							</div>
 
 							@if (Model.FhirDocument != null)
 							{
-								<div id="fhirRenderedContainer" class="fhir-doc" style="display:none; flex:1 1 45%; min-width:0; max-height:800px; overflow-y:auto;">
-									<partial name="_FhirDocumentPartial" model="Model.FhirDocument" />
+								<div class="fhir-stack-panel fhir-stack-viewer">
+									<div id="fhirRenderedContainer" class="fhir-doc">
+										<partial name="_FhirDocumentPartial" model="Model.FhirDocument" />
+									</div>
+									<button type="button" class="fhir-stack-shield" aria-label="Vis HTML-visningen"></button>
 								</div>
 							}
 						</div>
@@ -215,10 +222,55 @@
 					@if (Model.FhirDocument != null)
 					{
 						<script type="text/javascript">
-							document.getElementById('tryRenderFhirBtn').addEventListener('click', function () {
-								var container = document.getElementById('fhirRenderedContainer');
-								container.style.display = container.style.display === 'none' ? 'block' : 'none';
-							});
+							(function () {
+								var button = document.getElementById('tryRenderFhirBtn');
+								var sideBySideButton = document.getElementById('fhirSideBySideBtn');
+								var stack = document.getElementById('fhirStack');
+								var source = stack.querySelector('.fhir-stack-source');
+								var viewer = stack.querySelector('.fhir-stack-viewer');
+
+								function bringToFront(front, back) {
+									front.classList.add('is-front');
+									front.classList.remove('is-back');
+									back.classList.add('is-back');
+									back.classList.remove('is-front');
+								}
+
+								function clearFront() {
+									source.classList.remove('is-front', 'is-back');
+									viewer.classList.remove('is-front', 'is-back');
+								}
+
+								function setSideBySide(on) {
+									stack.classList.toggle('is-side-by-side', on);
+									sideBySideButton.classList.toggle('active', on);
+									sideBySideButton.setAttribute('aria-pressed', String(on));
+									if (on) clearFront();
+									else if (stack.classList.contains('is-stacked')) bringToFront(viewer, source);
+								}
+
+								button.setAttribute('aria-pressed', 'false');
+								button.addEventListener('click', function () {
+									var stacked = stack.classList.toggle('is-stacked');
+									button.setAttribute('aria-pressed', String(stacked));
+									sideBySideButton.hidden = !stacked;
+									if (stacked) {
+										bringToFront(viewer, source);
+										stack.scrollIntoView({ behavior: 'smooth', block: 'start' });
+									} else {
+										setSideBySide(false);
+										clearFront();
+									}
+								});
+
+								sideBySideButton.addEventListener('click', function () {
+									setSideBySide(!stack.classList.contains('is-side-by-side'));
+								});
+
+								// Clicks inside the source iframe never reach this page, so each panel has a shield that catches them.
+								source.querySelector('.fhir-stack-shield').addEventListener('click', function () { bringToFront(source, viewer); });
+								viewer.querySelector('.fhir-stack-shield').addEventListener('click', function () { bringToFront(viewer, source); });
+							})();
 						</script>
 					}
 

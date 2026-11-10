@@ -50,3 +50,23 @@
 .fhir-doc .fhir-details-val { word-break:break-all; }
 .fhir-doc .fhir-mono { font-family: "SF Mono", Consolas, monospace; }
 .fhir-doc .fhir-meta-foot { margin-top:28px; padding-top:12px; border-top:1px solid var(--fhir-line); color:var(--fhir-muted); font-size:0.78rem; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+
+/* Source and HTML view as overlapping cards: the front card is sharp, the back card is blurred behind it
+   and covered by a shield button that brings it to the front (clicks inside the source iframe never reach the page). */
+.fhir-stack { position:relative; --fhir-stack-width:75%; }
+.fhir-stack .fhir-stack-viewer, .fhir-stack .fhir-stack-shield { display:none; }
+.fhir-stack.is-stacked { height:max(600px, 80vh); }
+.fhir-stack.is-stacked .fhir-stack-panel { position:absolute; top:0; width:var(--fhir-stack-width); height:100%; transition:filter .2s ease, opacity .2s ease; }
+.fhir-stack.is-stacked .fhir-stack-source { left:0; }
+.fhir-stack.is-stacked .fhir-stack-viewer { display:block; right:0; }
+.fhir-stack.is-stacked .fhir-stack-source iframe { height:100%; background:#fff; }
+.fhir-stack.is-stacked #fhirRenderedContainer { height:100%; overflow-y:auto; box-sizing:border-box; }
+.fhir-stack.is-stacked.is-side-by-side .fhir-stack-panel { width:calc(50% - 8px); }
+.fhir-stack-panel.is-front { z-index:2; }
+.fhir-stack-panel.is-front > iframe, .fhir-stack-panel.is-front > .fhir-doc { box-shadow:0 10px 30px rgba(0,0,0,.22); }
+.fhir-stack-panel.is-back { z-index:1; }
+.fhir-stack-panel.is-back > :not(.fhir-stack-shield) { filter:blur(2px); opacity:.7; }
+.fhir-stack-panel.is-back #fhirRenderedContainer { overflow:hidden; }
+.fhir-stack-panel.is-back .fhir-stack-shield { display:block; position:absolute; inset:0; z-index:3; width:100%; border:0; padding:0; background:transparent; cursor:pointer; }
+.fhir-stack-panel.is-back .fhir-stack-shield:focus-visible { outline:3px solid #2f6f62; outline-offset:-3px; }
+@media (prefers-reduced-motion: reduce) { .fhir-stack.is-stacked .fhir-stack-panel { transition:none; } }
