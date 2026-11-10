@@ -47,7 +47,7 @@
 		<PackageReference Include="IdentityModel.OidcClient.IdentityTokenValidator" Version="6.0.0" />-->
 		<PackageReference Include="Microsoft.AspNetCore.DataProtection.StackExchangeRedis" Version="10.0.14" />
 		<PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="10.0.14" />
+		<PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="11.0.0" />
 
 		<PackageReference Include="Microsoft.IdentityModel.Tokens" Version="8.23.0" />
 
