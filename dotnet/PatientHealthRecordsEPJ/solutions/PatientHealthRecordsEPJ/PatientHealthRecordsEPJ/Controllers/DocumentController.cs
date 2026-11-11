@@ -200,7 +200,7 @@ public class DocumentController : BaseController
 									string pngBase64 = ImageBase64Converter.TiffBase64ToPngBase64(
 										textNode.InnerText,
 										pageIndex: 0,
-										pngCompressionLevel: SixLabors.ImageSharp.Formats.Png.PngCompressionLevel.Level9 // smallest size, slowest
+										pngCompressionLevel: ImageBase64Converter.MaxPngCompressionLevel // smallest size, slowest
 									);
 
 									//File.WriteAllBytes("output.png", Convert.FromBase64String(pngBase64));
@@ -348,7 +348,7 @@ public class DocumentController : BaseController
 							string pngBase64 = ImageBase64Converter.TiffBase64ToPngBase64(
 								tifBase64,
 								pageIndex: 0,
-								pngCompressionLevel: SixLabors.ImageSharp.Formats.Png.PngCompressionLevel.Level9 // smallest size, slowest
+								pngCompressionLevel: ImageBase64Converter.MaxPngCompressionLevel // smallest size, slowest
 							);
 
 							//File.WriteAllBytes("output.png", Convert.FromBase64String(pngBase64));

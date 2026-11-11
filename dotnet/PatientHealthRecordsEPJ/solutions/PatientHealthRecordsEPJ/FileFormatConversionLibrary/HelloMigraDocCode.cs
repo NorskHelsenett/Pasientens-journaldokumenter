@@ -1,20 +1,23 @@
 ﻿namespace FileFormatConversionLibrary; 
 
-using MigraDocCore.DocumentObjectModel.Tables;
-using MigraDocCore.DocumentObjectModel;
-using MigraDocCore.Rendering;
-using MigraDocCore.DocumentObjectModel.Shapes.Charts;
-using PdfSharpCore.Pdf;
+using MigraDoc.DocumentObjectModel.Tables;
+using MigraDoc.DocumentObjectModel;
+using MigraDoc.Rendering;
+using MigraDoc.DocumentObjectModel.Shapes.Charts;
+using PdfSharp.Pdf;
 
 public class HelloMigraDocCore
 {
     public static byte[] GetRendered()
     {
-        // Create a MigraDocCore document
+        // Create a MigraDoc document
         Document document = CreateDocument();
 
 
-        PdfDocumentRenderer renderer = new(true);
+        // PDFsharp 6 has no font lookup outside Windows; must be set before rendering.
+        SystemFontResolver.EnsureRegistered();
+
+        PdfDocumentRenderer renderer = new();
 
         //renderer.PdfDocument = new();
         //renderer.PdfDocument.Options.FlateEncodeMode = PdfFlateEncodeMode.BestSpeed;
@@ -36,7 +39,7 @@ public class HelloMigraDocCore
 
     private static Document CreateDocument()
     {
-        // Create a new MigraDocCore document
+        // Create a new MigraDoc document
         Document document = new();
         document.Info.Title = "Hello, MigraDocCore";
         document.Info.Subject = "Demonstrates an excerpt of the capabilities of MigraDocCore.";

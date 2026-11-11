@@ -1,18 +1,21 @@
 ﻿namespace FileFormatConversionLibrary;
 
-using MigraDocCore.DocumentObjectModel;
-using MigraDocCore.Rendering;
-using PdfSharpCore.Pdf;
+using MigraDoc.DocumentObjectModel;
+using MigraDoc.Rendering;
+using PdfSharp.Pdf;
 
 public class PlainTextDocument
 {
     public static byte[] GetRendered(string text)
     {
-        // Create a MigraDocCore document
+        // Create a MigraDoc document
         Document document = CreateDocument(text);
 
 
-        PdfDocumentRenderer renderer = new(true);
+        // PDFsharp 6 has no font lookup outside Windows; must be set before rendering.
+        SystemFontResolver.EnsureRegistered();
+
+        PdfDocumentRenderer renderer = new();
 
         renderer.Document = document;
         renderer.RenderDocument();
@@ -25,7 +28,7 @@ public class PlainTextDocument
 
     private static Document CreateDocument(string text)
     {
-        // Create a new MigraDocCore document
+        // Create a new MigraDoc document
         Document document = new();
         document.Info.Title = "file.txt";
         document.Info.Subject = "Converted TXT-file";

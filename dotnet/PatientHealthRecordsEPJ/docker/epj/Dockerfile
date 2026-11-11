@@ -1,6 +1,6 @@
 #See https://aka.ms/customizecontainer to learn how to customize your debug container and how Visual Studio uses this Dockerfile to build your images for faster debugging.
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0-alpine AS base
+FROM mcr.microsoft.com/dotnet/aspnet:11.0-alpine AS base
 
 ARG NHN_HTTP_PROXY
 ARG NHN_NO_PROXY
@@ -11,14 +11,15 @@ EXPOSE 8443
 
 ENV ASPNETCORE_URLS=http://*:8080
 
-# Install time zone database (required for TimeZoneInfo on Alpine)
+# Install time zone database (required for TimeZoneInfo on Alpine) and fonts
+# (Liberation = metric-compatible Courier New/Arial/Times, used by PDFsharp for TXT -> PDF)
 RUN HTTP_PROXY=${NHN_HTTP_PROXY} \
     HTTPS_PROXY=${NHN_HTTP_PROXY} \
     NO_PROXY=${NHN_NO_PROXY} \
     http_proxy=${NHN_HTTP_PROXY} \
     https_proxy=${NHN_HTTP_PROXY} \
     no_proxy=${NHN_NO_PROXY} \
-    apk add --no-cache tzdata ca-certificates
+    apk add --no-cache tzdata ca-certificates font-liberation
 
 # Trust the internal NHN PSKY root CA so outbound HTTPS calls to internal services
 # (e.g. api-dev.repository.pjd.test.nhn.no) don't fail with secure_connection_error.
@@ -29,7 +30,7 @@ RUN update-ca-certificates
 # Your Razor fix should NOT rely on this, but it can prevent surprises elsewhere.
 ENV TZ=Europe/Oslo
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0-alpine AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0-alpine AS build
 
 # Prepare the docker build arguments that contains the proxy settings:
 ARG NHN_HTTP_PROXY

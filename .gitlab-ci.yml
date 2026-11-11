@@ -13,7 +13,7 @@ variables:
   NHN_AUTO_NUPACK: true
   AUTO_NUPACK_PROJECT_FILENAME: "PatientHealthRecordsEPJ.sln"
   SRC_FOLDER: ".NET/PatientHealthRecordsEPJ/solutions/PatientHealthRecordsEPJ"
-  DOTNET_SDK_VERSION: 10.0
+  DOTNET_SDK_VERSION: 11.0
   CONTEXT_FOLDER: "."
   IMAGE_NAME: "dokumentdeling-epj"
   
