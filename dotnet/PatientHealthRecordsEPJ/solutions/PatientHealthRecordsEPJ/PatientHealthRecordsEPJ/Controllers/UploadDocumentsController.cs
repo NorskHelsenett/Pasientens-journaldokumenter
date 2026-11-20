@@ -1229,7 +1229,9 @@ public class UploadDocumentsController : BaseController
 		var validate = navButton == NavigationAction.Validate;
 
 		var apiResult = await _provideDocumentsBundleApiService.ProvideBundle.ProvideDocumentBundleAsync(bundleDocument, validate);
-		
+
+		model.ResponseStatusCode = apiResult.StatusCode;
+
 		if (apiResult.IsSuccess)
 		{
 			var responseBody = PrettyJson(apiResult.Body);
@@ -1265,7 +1267,7 @@ public class UploadDocumentsController : BaseController
 				catch (Exception ex)
 				{
 					model.ResponseBody = apiResult.Body;
-				}
+				}				
 			}
 
 			if (validate)

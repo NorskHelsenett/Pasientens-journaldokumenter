@@ -12,6 +12,7 @@ namespace PatientHealthRecordsEPJ.UploadDocuments.Models
 		public string ErrorMessage { get; set; }
 
 		public string? ResponseBody { get; set; }
+		public int ResponseStatusCode { get; set; }
 
         public string? RegistryRepositoryBaseUrl { get; set; }
 

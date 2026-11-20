@@ -149,19 +149,19 @@ public class PatientController : BaseController
 
 		//var patient = await ApiService.GetPersonByPostAsync(search.NIN!);
 
-		patient.NIN = person!.norwegianIdentificationNumber.LastOrDefault()!.identificationNumber;
-		patient.NinType = person!.norwegianIdentificationNumber.LastOrDefault()!.identificationNumberType;
+		patient.NIN = person!.norwegianIdentificationNumber.LastOrDefault(x =>  x.isValid)!.identificationNumber;
+		patient.NinType = person!.norwegianIdentificationNumber.LastOrDefault(x => x.isValid)!.identificationNumberType;
 
-		patient.Name.FamilyName = person!.name.LastOrDefault()!.familyName;
-		patient.Name.FirstName = person!.name.LastOrDefault()!.givenName;
-		if (person!.name.LastOrDefault()!.middleName != null)
+		patient.Name.FamilyName = person!.name.LastOrDefault(x => x.isValid)!.familyName;
+		patient.Name.FirstName = person!.name.LastOrDefault(x => x.isValid)!.givenName;
+		if (person!.name.LastOrDefault(x => x.isValid)!.middleName != null)
 		{
-			patient.Name.MiddleName = person!.name.LastOrDefault()!.middleName.ToString();
+			patient.Name.MiddleName = person!.name.LastOrDefault(x => x.isValid)!.middleName.ToString();
 		}
 		else patient.Name.MiddleName = "";
 
-		patient.Gender = person!.gender.LastOrDefault()!.gender;
-		patient.DateOfBirth = person!.birth.LastOrDefault()!.birthDate;		
+		patient.Gender = person!.gender.LastOrDefault(x => x.isValid)!.gender;
+		patient.DateOfBirth = person!.birth.LastOrDefault(x => x.isValid)!.birthDate;		
 
 		return patient;
 	}
